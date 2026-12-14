@@ -1,4 +1,3 @@
-
 {% extends 'cars/base.html' %}
 
 {% block content %}
@@ -6,41 +5,38 @@
 <!-- 删除汽车确认页面 -->
 <h2>Удаление автомобиля</h2>
 
-<!-- 显示准备删除的汽车 -->
-<h3>
-    {{ car.brand }} {{ car.model }}
-</h3>
+<div class="card">
 
-<p>
-    Вы уверены, что хотите удалить
-    этот автомобиль?
-</p>
+    <!-- 显示需要删除的汽车 -->
+    <h3>{{ car.brand }} {{ car.model }}</h3>
 
-<!-- 汽车详细信息 -->
-<p>Марка: {{ car.brand }}</p>
-<p>Модель: {{ car.model }}</p>
-<p>Год выпуска: {{ car.year }}</p>
-<p>Цена в день: {{ car.price_per_day }}</p>
+    <p>
+        Вы действительно хотите удалить этот автомобиль?
+    </p>
 
-<!-- 删除确认表单 -->
-<form method="post">
+    <p style="color: red;">
+        Это действие нельзя отменить.
+    </p>
 
-    <!-- Django安全验证 -->
-    {% csrf_token %}
+    <!-- 使用POST请求执行删除 -->
+    <form method="post">
 
-    <!-- 确认删除按钮 -->
-    <button type="submit"
-            style="background-color: red;
-                   color: white;
-                   padding: 10px;">
-        Удалить
-    </button>
+        <!-- Django安全验证 -->
+        {% csrf_token %}
 
-    <!-- 取消删除 -->
-    <a href="{% url 'car_list_page' %}">
-        Отмена
-    </a>
+        <!-- 确认删除按钮 -->
+        <button type="submit" class="btn btn-danger">
+            Удалить автомобиль
+        </button>
 
-</form>
+        <!-- 取消删除，返回详情页面 -->
+        <a class="btn"
+           href="{% url 'car_detail_page' car.pk %}">
+            Отмена
+        </a>
+
+    </form>
+
+</div>
 
 {% endblock %}

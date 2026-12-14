@@ -1,30 +1,57 @@
-
 <!-- 汽车租赁系统导航栏 -->
-<nav style="
-    background-color: #24364b;
-    padding: 15px 25px;
-    display: flex;
-    gap: 30px;
-">
+<nav class="navbar">
 
-    <!-- 返回汽车列表 -->
-    <a href="{% url 'car_list_page' %}"
-       style="color: white; text-decoration: none; font-weight: bold;">
+    <!-- 系统名称 -->
+    <a href="{% url 'car_list_page' %}">
         Автопрокат
     </a>
 
     <!-- 查看汽车列表 -->
-    <a href="{% url 'car_list_page' %}"
-       style="color: white; text-decoration: none; font-weight: bold;">
+    <a href="{% url 'car_list_page' %}">
         Список автомобилей
     </a>
 
-    <!-- 只有管理员显示添加汽车 -->
-    {% if user.is_authenticated and user.is_staff %}
-        <a href="{% url 'car_create_page' %}"
-           style="color: white; text-decoration: none; font-weight: bold;">
-            Добавить автомобиль
+    <!-- 判断用户是否已经登录 -->
+    {% if user.is_authenticated %}
+
+        <!-- 只有管理员可以添加汽车 -->
+        {% if user.is_staff %}
+            <a href="{% url 'car_create_page' %}">
+                Добавить автомобиль
+            </a>
+        {% endif %}
+
+        <!-- 显示当前用户名 -->
+        <span class="user-info">
+            Пользователь: {{ user.username }}
+
+            {% if user.is_staff %}
+                (Администратор)
+            {% else %}
+                (Клиент)
+            {% endif %}
+        </span>
+
+        <!-- 退出登录 -->
+        <form method="post"
+              action="{% url 'logout' %}"
+              class="logout-form">
+
+            <!-- 防止跨站请求伪造 -->
+            {% csrf_token %}
+
+            <button type="submit" class="btn">
+                Выйти
+            </button>
+        </form>
+
+    {% else %}
+
+        <!-- 未登录用户显示登录按钮 -->
+        <a href="{% url 'login' %}">
+            Войти
         </a>
+
     {% endif %}
 
 </nav>

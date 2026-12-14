@@ -1,89 +1,19 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Автопрокат</title>
 
-    <style>
-        /* 网页整体样式 */
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            color: #333;
-        }
+    <!-- 导入独立的CSS样式文件 -->
+    <link rel="stylesheet"
+          href="{% static 'cars/style.css' %}">
 
-        /* 页面主要内容 */
-        .container {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        /* 导航栏 */
-        nav {
-            background: #243447;
-            padding: 18px 30px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 25px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #73b9ff;
-        }
-
-        /* 汽车信息卡片 */
-        .card {
-            background: white;
-            padding: 22px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ddd;
-        }
-
-        /* 按钮样式 */
-        .btn {
-            display: inline-block;
-            padding: 10px 18px;
-            background: #2878d0;
-            color: white;
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px 5px 5px 0;
-        }
-
-        .btn:hover {
-            background: #195da8;
-        }
-
-        .btn-danger {
-            background: #d9534f;
-        }
-
-        /* 输入框 */
-        input, select {
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        /* 表单布局 */
-        .form-group {
-            margin-bottom: 15px;
-        }
-    </style>
 </head>
 
 <body>
@@ -93,7 +23,7 @@
 
     <div class="container">
 
-        <!-- 其他页面的内容显示在这里 -->
+        <!-- 子模板的内容显示在这里 -->
         {% block content %}
         {% endblock %}
 

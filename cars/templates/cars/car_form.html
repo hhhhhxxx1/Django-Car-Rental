@@ -1,9 +1,8 @@
-
 {% extends 'cars/base.html' %}
 
 {% block content %}
 
-<!-- 页面标题 -->
+<!-- 根据操作类型显示页面标题 -->
 <h2>
     {% if car %}
         Редактирование автомобиля
@@ -12,53 +11,63 @@
     {% endif %}
 </h2>
 
-<!-- 汽车添加和编辑表单 -->
-<form method="post">
+<!-- 使用统一的白色卡片样式 -->
+<div class="card">
 
-    <!-- Django安全验证 -->
-    {% csrf_token %}
+    <!-- 使用POST请求提交表单 -->
+    <form method="post">
 
-    <!-- 显示表单验证错误 -->
-    {% if form.non_field_errors %}
-        <div>
-            {{ form.non_field_errors }}
-        </div>
-    {% endif %}
+        <!-- Django CSRF安全验证 -->
+        {% csrf_token %}
 
-    <!-- 遍历所有表单字段 -->
-    {% for field in form %}
-        <div style="margin-bottom: 15px;">
+        <!-- 显示表单整体错误 -->
+        {% if form.non_field_errors %}
+            <div style="color: red;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
 
-            <!-- 字段名称 -->
-            <label for="{{ field.id_for_label }}">
-                {{ field.label }}
-            </label>
+        <!-- 遍历所有汽车表单字段 -->
+        {% for field in form %}
 
-            <!-- 字段输入框 -->
-            <div>
-                {{ field }}
+            <div class="form-group">
+
+                <!-- 显示字段名称 -->
+                <label for="{{ field.id_for_label }}">
+                    <strong>{{ field.label }}</strong>
+                </label>
+
+                <!-- 显示字段输入框 -->
+                <div>
+                    {{ field }}
+                </div>
+
+                <!-- 显示字段验证错误 -->
+                {% if field.errors %}
+                    <div style="color: red;">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
             </div>
 
-            <!-- 显示输入错误 -->
-            {% if field.errors %}
-                <p style="color: red;">
-                    {{ field.errors }}
-                </p>
-            {% endif %}
+        {% endfor %}
 
-        </div>
-    {% endfor %}
+        <hr>
 
-    <!-- 保存按钮 -->
-    <button type="submit">
-        Сохранить
-    </button>
+        <!-- 保存汽车信息 -->
+        <button type="submit" class="btn">
+            Сохранить
+        </button>
 
-    <!-- 返回列表 -->
-    <a href="{% url 'car_list_page' %}">
-        Отмена
-    </a>
+        <!-- 取消操作并返回汽车列表 -->
+        <a class="btn btn-danger"
+           href="{% url 'car_list_page' %}">
+            Отмена
+        </a>
 
-</form>
+    </form>
+
+</div>
 
 {% endblock %}

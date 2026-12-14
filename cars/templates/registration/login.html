@@ -1,59 +1,21 @@
+{% extends 'cars/base.html' %}
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Вход в систему</title>
+{% block content %}
 
-    <style>
-        /* 页面整体样式 */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-        }
+<!-- 用户登录页面 -->
+<h2>Вход в систему</h2>
 
-        /* 登录窗口 */
-        .login-box {
-            width: 350px;
-            margin: 120px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #ccc;
-        }
+<div class="card"
+     style="max-width: 400px; margin: 30px auto;">
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            box-sizing: border-box;
-        }
+    <h3>Автопрокат</h3>
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #24364b;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
+    <p>Введите имя пользователя и пароль.</p>
 
-        .error {
-            color: red;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="login-box">
-
-    <h2>Вход в систему</h2>
-
-    <!-- 登录失败时显示错误 -->
+    <!-- 显示登录错误 -->
     {% if form.errors %}
-        <p class="error">
-            Неверное имя пользователя или пароль
+        <p style="color: red;">
+            Неверное имя пользователя или пароль.
         </p>
     {% endif %}
 
@@ -63,22 +25,33 @@
         <!-- Django安全验证 -->
         {% csrf_token %}
 
-        <label>Имя пользователя</label>
-        <input type="text"
-               name="username"
-               required>
+        <!-- 用户名 -->
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">
+                Имя пользователя
+            </label>
 
-        <label>Пароль</label>
-        <input type="password"
-               name="password"
-               required>
+            <div>
+                {{ form.username }}
+            </div>
+        </div>
 
-        <!-- 保留登录前访问的页面地址 -->
-        <input type="hidden"
-               name="next"
-               value="{{ next }}">
+        <!-- 密码 -->
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">
+                Пароль
+            </label>
 
-        <button type="submit">
+            <div>
+                {{ form.password }}
+            </div>
+        </div>
+
+        <!-- 登录后返回原页面 -->
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <!-- 登录按钮 -->
+        <button type="submit" class="btn">
             Войти
         </button>
 
@@ -86,5 +59,4 @@
 
 </div>
 
-</body>
-</html>
+{% endblock %}

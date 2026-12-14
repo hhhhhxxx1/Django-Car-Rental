@@ -1,62 +1,100 @@
-
 {% extends 'cars/base.html' %}
 
 {% block content %}
 
 <h2>Список автомобилей</h2>
 
-<!-- 只有管理员可以看到添加汽车链接 -->
+<!-- 搜索汽车：根据品牌或型号搜索 -->
+<form method="get">
+    <input type="text"
+           name="search"
+           value="{{ search }}"
+           placeholder="Марка или модель">
+
+    <button type="submit" class="btn">
+        Поиск
+    </button>
+
+    <a href="{% url 'car_list_page' %}" class="btn">
+        Сбросить
+    </a>
+</form>
+
+<!-- 只有管理员可以添加汽车 -->
 {% if user.is_authenticated and user.is_staff %}
-    <p>
-        <a href="{% url 'car_create_page' %}">
-            Добавить автомобиль
-        </a>
-    </p>
+    <a href="{% url 'car_create_page' %}" class="btn">
+        Добавить автомобиль
+    </a>
 {% endif %}
 
-<hr>
-
 <!-- 汽车列表 -->
-<table border="1" cellpadding="8">
-    <tr>
-        <th>ID</th>
-        <th>Марка</th>
-        <th>Модель</th>
-        <th>Год</th>
-        <th>Цвет</th>
-        <th>Цена в день</th>
-        <th>Доступность</th>
-        <th>Действия</th>
-    </tr>
+<div class="card">
 
-    {% for car in cars %}
-    <tr>
-        <td>{{ car.id }}</td>
-        <td>{{ car.brand }}</td>
-        <td>{{ car.model }}</td>
-        <td>{{ car.year }}</td>
-        <td>{{ car.color }}</td>
-        <td>{{ car.price_per_day }}</td>
+    <table class="car-table">
 
-        <td>
-            {% if car.is_available %}
-                Доступен
-            {% else %}
-                Недоступен
-            {% endif %}
-        </td>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Марка</th>
+                <th>Модель</th>
+                <th>Год</th>
+                <th>Цвет</th>
+                <th>Цена в день</th>
+                <th>Доступность</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
 
-        <td>
-            <a href="{% url 'car_detail_page' car.pk %}">
-                Подробнее
-            </a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr>
-        <td colspan="8">Автомобили не найдены</td>
-    </tr>
-    {% endfor %}
-</table>
+        <tbody>
+
+        <!-- 循环读取数据库中的汽车 -->
+        {% for car in cars %}
+
+        <tr>
+            <td>{{ car.id }}</td>
+            <td>{{ car.brand }}</td>
+            <td>{{ car.model }}</td>
+            <td>{{ car.year }}</td>
+            <td>{{ car.color }}</td>
+            <td>{{ car.price_per_day }}</td>
+
+            <!-- 判断汽车是否可用 -->
+            <td>
+                {% if car.is_available %}
+                    <span class="available">
+                        Доступен
+                    </span>
+                {% else %}
+                    <span class="unavailable">
+                        Недоступен
+                    </span>
+                {% endif %}
+            </td>
+
+            <!-- 查看汽车详细信息 -->
+            <td>
+                <a class="btn"
+                   href="{% url 'car_detail_page' car.pk %}">
+                    Подробнее
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <!-- 没有汽车时显示提示 -->
+        <tr>
+            <td colspan="8">
+                Автомобили не найдены
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
 
 {% endblock %}
