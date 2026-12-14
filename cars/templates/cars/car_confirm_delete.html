@@ -1,0 +1,46 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<!-- 删除汽车确认页面 -->
+<h2>Удаление автомобиля</h2>
+
+<!-- 显示准备删除的汽车 -->
+<h3>
+    {{ car.brand }} {{ car.model }}
+</h3>
+
+<p>
+    Вы уверены, что хотите удалить
+    этот автомобиль?
+</p>
+
+<!-- 汽车详细信息 -->
+<p>Марка: {{ car.brand }}</p>
+<p>Модель: {{ car.model }}</p>
+<p>Год выпуска: {{ car.year }}</p>
+<p>Цена в день: {{ car.price_per_day }}</p>
+
+<!-- 删除确认表单 -->
+<form method="post">
+
+    <!-- Django安全验证 -->
+    {% csrf_token %}
+
+    <!-- 确认删除按钮 -->
+    <button type="submit"
+            style="background-color: red;
+                   color: white;
+                   padding: 10px;">
+        Удалить
+    </button>
+
+    <!-- 取消删除 -->
+    <a href="{% url 'car_list_page' %}">
+        Отмена
+    </a>
+
+</form>
+
+{% endblock %}

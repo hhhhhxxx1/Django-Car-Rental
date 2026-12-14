@@ -1,0 +1,30 @@
+
+<!-- 汽车租赁系统导航栏 -->
+<nav style="
+    background-color: #24364b;
+    padding: 15px 25px;
+    display: flex;
+    gap: 30px;
+">
+
+    <!-- 返回汽车列表 -->
+    <a href="{% url 'car_list_page' %}"
+       style="color: white; text-decoration: none; font-weight: bold;">
+        Автопрокат
+    </a>
+
+    <!-- 查看汽车列表 -->
+    <a href="{% url 'car_list_page' %}"
+       style="color: white; text-decoration: none; font-weight: bold;">
+        Список автомобилей
+    </a>
+
+    <!-- 只有管理员显示添加汽车 -->
+    {% if user.is_authenticated and user.is_staff %}
+        <a href="{% url 'car_create_page' %}"
+           style="color: white; text-decoration: none; font-weight: bold;">
+            Добавить автомобиль
+        </a>
+    {% endif %}
+
+</nav>

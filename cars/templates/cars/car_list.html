@@ -1,0 +1,62 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<h2>Список автомобилей</h2>
+
+<!-- 只有管理员可以看到添加汽车链接 -->
+{% if user.is_authenticated and user.is_staff %}
+    <p>
+        <a href="{% url 'car_create_page' %}">
+            Добавить автомобиль
+        </a>
+    </p>
+{% endif %}
+
+<hr>
+
+<!-- 汽车列表 -->
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Марка</th>
+        <th>Модель</th>
+        <th>Год</th>
+        <th>Цвет</th>
+        <th>Цена в день</th>
+        <th>Доступность</th>
+        <th>Действия</th>
+    </tr>
+
+    {% for car in cars %}
+    <tr>
+        <td>{{ car.id }}</td>
+        <td>{{ car.brand }}</td>
+        <td>{{ car.model }}</td>
+        <td>{{ car.year }}</td>
+        <td>{{ car.color }}</td>
+        <td>{{ car.price_per_day }}</td>
+
+        <td>
+            {% if car.is_available %}
+                Доступен
+            {% else %}
+                Недоступен
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="{% url 'car_detail_page' car.pk %}">
+                Подробнее
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="8">Автомобили не найдены</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

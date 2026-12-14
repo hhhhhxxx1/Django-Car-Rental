@@ -1,0 +1,57 @@
+
+{% extends 'cars/base.html' %}
+
+{% block content %}
+
+<!-- 汽车详情页面 -->
+<h2>Информация об автомобиле</h2>
+
+<!-- 显示汽车品牌和型号 -->
+<h3>{{ car.brand }} {{ car.model }}</h3>
+
+<!-- 从数据库读取汽车信息 -->
+<p>Марка: {{ car.brand }}</p>
+
+<p>Модель: {{ car.model }}</p>
+
+<p>Год выпуска: {{ car.year }}</p>
+
+<p>Цвет: {{ car.color }}</p>
+
+<p>Цена в день: {{ car.price_per_day }}</p>
+
+<!-- 判断汽车是否可以租赁 -->
+<p>
+    Доступность:
+    {% if car.is_available %}
+        Доступен
+    {% else %}
+        Недоступен
+    {% endif %}
+</p>
+
+<hr>
+
+<!-- 返回汽车列表，所有用户都能看到 -->
+<a href="{% url 'car_list_page' %}">
+    Назад к списку
+</a>
+
+<!-- 只有管理员才能看到编辑和删除按钮 -->
+{% if user.is_authenticated and user.is_staff %}
+
+    <!-- 编辑汽车 -->
+    <a href="{% url 'car_update_page' car.pk %}"
+       style="margin-left: 15px;">
+        Редактировать
+    </a>
+
+    <!-- 删除汽车 -->
+    <a href="{% url 'car_delete_page' car.pk %}"
+       style="color: red; margin-left: 15px;">
+        Удалить автомобиль
+    </a>
+
+{% endif %}
+
+{% endblock %}
